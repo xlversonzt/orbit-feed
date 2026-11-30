@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const clips = require('./dist/catalog.js');
+const {rank, profile} = require('./dist/ranker.js');
+const list = events => rank(clips, profile(clips, events), [1], '天体');
+const cold = list([]);
+assert.equal(cold[0].item.id, 4);
+const liked = list([{id:1, kind:'like'}]);
+const finished = list([{id:1, kind:'finish'}]);
+const ice = rows => rows.find(row => row.item.id === 2);
+const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10);
+assert.equal(finished[0].item.id,7);
+near(ice(cold).matchWeight, 0);
+near(ice(finished).matchWeight, .85 / 3);
+near(ice(liked).matchWeight, .85);
+near(ice(liked).similarity, ice(finished).similarity);
+near(ice(cold).score, .530);
+near(ice(finished).score, .5583333333333333);
+near(ice(liked).score, .615);
+const cancelled = list(['finish','finish','skip'].map(kind => ({id:1,kind})));
+assert.deepEqual(cancelled, cold);
+const repeated = list(['like','finish'].map(kind => ({id:1,kind})));
+near(ice(repeated).matchWeight, .85);
+assert.ok(liked.find(x=>x.item.id===3).score > cold.find(x=>x.item.id===3).score);
+// Clips 2 and 3 each share three tags. Clip 2 wins on editorial prior.
+assert.equal(liked[0].item.id,2);
+assert.ok(!liked.some(x=>x.item.id===1));
+const skip = list([{id:1,kind:'skip'}]);
+assert.ok(skip.find(x=>x.item.id===3).score < cold.find(x=>x.item.id===3).score);
+assert.equal(profile(clips,[{id:1,kind:'finish'}])['暖色'],1);
+assert.equal(rank(clips,{},clips.map(x=>x.id)).length,0);
+console.log('PASS: cold start, finish vs like, capped weight, cancellation, negative feedback, seen filter and exhausted pool.');
+

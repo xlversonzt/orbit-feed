@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流光 · 短片放映室</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wordmark"><i aria-hidden="true">◒</i> 流光 <span>LUMI</span></div><span class="header-note">个性化短片放映室</span></header>
+<main><article class="screen" aria-label="短片播放器"><video id="film" muted playsinline preload="auto"></video>
+<div class="over"><span id="series"></span><span id="count"></span></div>
+<div class="caption"><p id="tags"></p><h1 id="title"></h1><div class="time"><small id="clock">00:00 / 00:08</small><progress id="progress" max="8" value="0" aria-label="播放进度"></progress></div>
+<div class="actions"><button id="play">播放</button><button id="like" aria-pressed="false">♡ 喜欢</button><button id="skip">少看此类</button><button id="next">下一条</button></div></div></article>
+<aside><div class="intro"><span class="eyebrow">FOR YOU</span><h2>推荐放映室</h2><p>每次喜欢、看完或点「少看此类」，都会更新下一条推荐。</p></div>
+<section><div class="section-title"><h3>接下来</h3><span>实时排序</span></div><ol id="queue"></ol><div id="reason" class="reason"></div></section>
+<section><div class="section-title"><h3>我的兴趣</h3><button id="reset">重置偏好</button></div><div id="profile"></div></section>
+<small class="foot">原创无声短片 · 偏好保存在当前浏览器</small></aside></main>
+<script src="catalog.js"></script><script src="ranker.js"></script><script src="app.js"></script></body></html>
+
